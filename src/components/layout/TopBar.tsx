@@ -2,6 +2,7 @@ import { ChevronRight, Search, History, Share2, Play } from 'lucide-react';
 import { useWorkflowStore } from '@/store/workflows';
 import { useUIStore } from '@/store/ui';
 import type { Product } from '@/engine/workflow-types';
+import { ProductSwitcher } from './ProductSwitcher';
 
 const PRODUCT_LABEL: Record<Product, string> = {
   credit_card: 'Credit Card',
@@ -29,7 +30,9 @@ export function TopBar() {
           </span>
         )}
       </div>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-2">
+        <ProductSwitcher />
+        <div className="mx-1 h-5 w-px bg-border" />
         <button className="rounded-md p-1.5 text-text-tertiary hover:bg-slate-100" title="Search">
           <Search size={16} />
         </button>
