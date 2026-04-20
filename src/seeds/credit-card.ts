@@ -53,6 +53,7 @@ export const creditCardV2: Workflow = {
     { id: 'e12-13b', source: 'n12', target: 'n13', sourceHandle: 'B' },
     { id: 'e12-13c', source: 'n12', target: 'n13', sourceHandle: 'C' },
     { id: 'e12-13d', source: 'n12', target: 'n13', sourceHandle: 'D' },
+    { id: 'e12-13e', source: 'n12', target: 'n13', sourceHandle: 'E' },
     { id: 'e13-14', source: 'n13', target: 'n14' },
   ],
 };

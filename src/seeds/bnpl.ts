@@ -75,11 +75,29 @@ export const bnplV1: Workflow = {
     },
     {
       id: 'b7',
-      type: 'decision',
+      type: 'split',
       position: nodePos(2, 5),
+      data: {
+        label: 'Limit > 0?',
+        config: { expression: 'bnpl_limit > 0' },
+      },
+    },
+    {
+      id: 'b8',
+      type: 'decision',
+      position: nodePos(2, 6),
       data: {
         label: 'Approve (Partial Limit)',
         config: { outcome: 'approve' },
+      },
+    },
+    {
+      id: 'b9',
+      type: 'decision',
+      position: nodePos(3, 6),
+      data: {
+        label: 'Decline (HIGH_RISK_PD)',
+        config: { outcome: 'decline', reason_code: 'HIGH_RISK_PD' },
       },
     },
   ],
@@ -90,5 +108,7 @@ export const bnplV1: Workflow = {
     { id: 'be4-5', source: 'b4', target: 'b5', sourceHandle: 'yes', label: 'Low risk' },
     { id: 'be4-6', source: 'b4', target: 'b6', sourceHandle: 'no', label: 'Higher risk' },
     { id: 'be6-7', source: 'b6', target: 'b7' },
+    { id: 'be7-8', source: 'b7', target: 'b8', sourceHandle: 'yes', label: 'Yes' },
+    { id: 'be7-9', source: 'b7', target: 'b9', sourceHandle: 'no', label: 'No' },
   ],
 };
