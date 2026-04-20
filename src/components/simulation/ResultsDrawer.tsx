@@ -4,6 +4,10 @@ import { useUIStore } from '@/store/ui';
 import { useSimulationStore } from '@/store/simulations';
 import { cn } from '@/lib/utils';
 import { KpiTable } from './KpiTable';
+import { Distributions } from './Distributions';
+import { PerSegment } from './PerSegment';
+import { ReasonCodes } from './ReasonCodes';
+import { RawOutput } from './RawOutput';
 
 const TABS = ['KPI Summary', 'Distributions', 'Per-segment', 'Reason codes', 'Raw output'] as const;
 type Tab = typeof TABS[number];
@@ -62,9 +66,10 @@ export function ResultsDrawer() {
       </div>
       <div className="min-h-0 flex-1 overflow-auto p-4">
         {tab === 'KPI Summary' && <KpiTable />}
-        {tab !== 'KPI Summary' && (
-          <div className="text-xs text-text-tertiary">Tab implementation: see next task.</div>
-        )}
+        {tab === 'Distributions' && <Distributions />}
+        {tab === 'Per-segment' && <PerSegment />}
+        {tab === 'Reason codes' && <ReasonCodes />}
+        {tab === 'Raw output' && <RawOutput />}
       </div>
     </div>
   );
