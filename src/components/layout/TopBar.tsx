@@ -1,9 +1,10 @@
-import { ChevronRight, Search, History, Share2, Play } from 'lucide-react';
+import { ChevronRight, Search, History, Share2 } from 'lucide-react';
 import { useWorkflowStore } from '@/store/workflows';
 import { useUIStore } from '@/store/ui';
 import type { Product } from '@/engine/workflow-types';
 import { ProductSwitcher } from './ProductSwitcher';
 import { WorkflowActions } from './WorkflowActions';
+import { RunModalTrigger } from '@/components/simulation/RunModal';
 
 const PRODUCT_LABEL: Record<Product, string> = {
   credit_card: 'Credit Card',
@@ -45,10 +46,7 @@ export function TopBar() {
         </button>
         <WorkflowActions />
         <div className="mx-2 h-5 w-px bg-border" />
-        <button className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-primary-hover">
-          <Play size={13} />
-          Run simulation
-        </button>
+        <RunModalTrigger />
       </div>
     </header>
   );
