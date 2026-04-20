@@ -4,6 +4,7 @@ import { useWorkflowStore } from '@/store/workflows';
 import { useUIStore } from '@/store/ui';
 import { FlowCanvas } from '@/components/canvas/FlowCanvas';
 import { RightPanel } from '@/components/panels/RightPanel';
+import { ResultsDrawer } from '@/components/simulation/ResultsDrawer';
 
 export default function WorkflowsPage() {
   const activeProduct = useUIStore((s) => s.activeProduct);
@@ -33,6 +34,7 @@ export default function WorkflowsPage() {
         </button>
       </div>
       <RightPanel />
+      <ResultsDrawer />
     </div>
   );
 }
