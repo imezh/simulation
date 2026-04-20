@@ -65,7 +65,7 @@ export const bnplV1: Workflow = {
               result: { bnpl_limit: 500 },
             },
             {
-              conditions: [{ var: 'pd_score', op: '<', value: 0.30 }],
+              conditions: [{ var: 'pd_score', op: '<', value: 0.3 }],
               result: { bnpl_limit: 250 },
             },
           ],

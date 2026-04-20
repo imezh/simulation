@@ -22,8 +22,8 @@ export function RawOutput() {
   return (
     <div>
       <div className="mb-2 text-xs text-text-secondary">
-        First {Math.min(limit, base.traces.length).toLocaleString()} of{' '}
-        {base.traces.length.toLocaleString()} applicants
+        First {Math.min(limit, base.traces.length).toLocaleString()} of {base.traces.length.toLocaleString()}{' '}
+        applicants
       </div>
       <table className="w-full text-xs">
         <thead className="bg-slate-50 text-[11px] uppercase tracking-wide text-text-secondary">

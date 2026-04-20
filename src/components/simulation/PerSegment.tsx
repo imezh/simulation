@@ -45,7 +45,8 @@ export function PerSegment() {
                       const inc = Number(tr.vars.income_monthly ?? 0);
                       return band === b && t.test(inc);
                     });
-                    const appr = tc.length === 0 ? 0 : tc.filter((tr) => tr.decision === 'approve').length / tc.length;
+                    const appr =
+                      tc.length === 0 ? 0 : tc.filter((tr) => tr.decision === 'approve').length / tc.length;
                     return (
                       <td
                         key={t.label}

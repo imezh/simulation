@@ -19,7 +19,22 @@ import limit_calc from './limit_calc';
 import pricing_tier from './pricing_tier';
 
 export const EXECUTORS: Record<NodeType, NodeExecutor> = {
-  start, end, split, branch, assignment, rule, decision_table, scorecard, matrix_2d,
-  bureau_pull, fraud_check, internal_data, alt_data, ml_model, policy_rule,
-  decision, limit_calc, pricing_tier,
+  start,
+  end,
+  split,
+  branch,
+  assignment,
+  rule,
+  decision_table,
+  scorecard,
+  matrix_2d,
+  bureau_pull,
+  fraud_check,
+  internal_data,
+  alt_data,
+  ml_model,
+  policy_rule,
+  decision,
+  limit_calc,
+  pricing_tier,
 };

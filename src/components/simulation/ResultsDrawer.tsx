@@ -10,7 +10,7 @@ import { ReasonCodes } from './ReasonCodes';
 import { RawOutput } from './RawOutput';
 
 const TABS = ['KPI Summary', 'Distributions', 'Per-segment', 'Reason codes', 'Raw output'] as const;
-type Tab = typeof TABS[number];
+type Tab = (typeof TABS)[number];
 
 export function ResultsDrawer() {
   const open = useUIStore((s) => s.resultsDrawerOpen);

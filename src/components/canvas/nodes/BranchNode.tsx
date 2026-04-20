@@ -6,9 +6,8 @@ type BranchNodeType = Node<{ label: string; config: { bands?: { label: string }[
 
 export function BranchNode({ data, selected }: NodeProps<BranchNodeType>) {
   const bands = data.config?.bands ?? [];
-  const handles = bands.length > 0
-    ? bands.map((b) => ({ id: b.label, label: b.label }))
-    : [{ id: 'default' }];
+  const handles =
+    bands.length > 0 ? bands.map((b) => ({ id: b.label, label: b.label })) : [{ id: 'default' }];
 
   return (
     <NodeCard

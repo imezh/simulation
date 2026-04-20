@@ -22,12 +22,12 @@ export function TopBar() {
         <ChevronRight size={14} />
         <span>{PRODUCT_LABEL[product]}</span>
         <ChevronRight size={14} />
-        <span className="font-medium text-text-primary">
-          {wf ? `${wf.name} v${wf.version}` : '—'}
-        </span>
+        <span className="font-medium text-text-primary">{wf ? `${wf.name} v${wf.version}` : '—'}</span>
         {wf && (
           <span className="ml-3 flex items-center gap-1.5 text-xs text-text-tertiary">
-            <span className={`h-1.5 w-1.5 rounded-full ${wf.status === 'live' ? 'bg-positive' : 'bg-warning'}`} />
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${wf.status === 'live' ? 'bg-positive' : 'bg-warning'}`}
+            />
             {wf.status === 'live' ? 'Live' : 'Draft'}
           </span>
         )}

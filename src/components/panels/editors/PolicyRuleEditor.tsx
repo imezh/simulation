@@ -46,7 +46,9 @@ export function PolicyRuleEditor({ workflowId, node }: EditorProps) {
                     value={r.op}
                     onChange={(e) => setRule(idx, { op: e.target.value as Rule['op'] })}
                   >
-                    {OPS.map((op) => <option key={op}>{op}</option>)}
+                    {OPS.map((op) => (
+                      <option key={op}>{op}</option>
+                    ))}
                   </select>
                 </td>
                 <td className="pr-1 pb-1">

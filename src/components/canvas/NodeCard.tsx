@@ -15,7 +15,13 @@ type Props = {
 };
 
 export function NodeCard({
-  icon: Icon, category, categoryLabel, title, selected, handles = [{ id: 'default' }], showTargetHandle = true,
+  icon: Icon,
+  category,
+  categoryLabel,
+  title,
+  selected,
+  handles = [{ id: 'default' }],
+  showTargetHandle = true,
 }: Props) {
   return (
     <div
@@ -27,7 +33,12 @@ export function NodeCard({
       {showTargetHandle && (
         <Handle type="target" position={Position.Top} className="!h-2 !w-2 !border-0 !bg-slate-300" />
       )}
-      <div className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-md', CATEGORY_PASTEL[category])}>
+      <div
+        className={cn(
+          'flex h-8 w-8 shrink-0 items-center justify-center rounded-md',
+          CATEGORY_PASTEL[category],
+        )}
+      >
         <Icon size={16} />
       </div>
       <div className="min-w-0">

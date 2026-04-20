@@ -8,13 +8,20 @@ type DTConfig = { rows: Row[]; default_result?: Record<string, unknown> };
 
 const cmp = (a: unknown, op: string, b: unknown) => {
   switch (op) {
-    case '>=': return Number(a) >= Number(b);
-    case '<=': return Number(a) <= Number(b);
-    case '>': return Number(a) > Number(b);
-    case '<': return Number(a) < Number(b);
-    case '==': return a == b;
-    case '!=': return a != b;
-    default: return false;
+    case '>=':
+      return Number(a) >= Number(b);
+    case '<=':
+      return Number(a) <= Number(b);
+    case '>':
+      return Number(a) > Number(b);
+    case '<':
+      return Number(a) < Number(b);
+    case '==':
+      return a == b;
+    case '!=':
+      return a != b;
+    default:
+      return false;
   }
 };
 

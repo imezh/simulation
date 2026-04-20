@@ -8,7 +8,9 @@ const tinyWorkflow: Workflow = {
   name: 'Tiny',
   version: 1,
   status: 'draft',
-  createdAt: '', updatedAt: '', author: 'x',
+  createdAt: '',
+  updatedAt: '',
+  author: 'x',
   nodes: [
     { id: 'n_start', type: 'start', position: { x: 0, y: 0 }, data: { label: 'Start', config: {} } },
     {
@@ -51,7 +53,10 @@ describe('executeWorkflow', () => {
   });
 
   it('throws when no outgoing edge is found', () => {
-    const brokenWf: Workflow = { ...tinyWorkflow, edges: [{ id: 'e1', source: 'n_start', target: 'n_split' }] };
+    const brokenWf: Workflow = {
+      ...tinyWorkflow,
+      edges: [{ id: 'e1', source: 'n_start', target: 'n_split' }],
+    };
     expect(() => executeWorkflow(brokenWf, { id: 'C', fico: 700 }, {})).toThrow();
   });
 });

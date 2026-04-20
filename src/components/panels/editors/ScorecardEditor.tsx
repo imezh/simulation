@@ -62,11 +62,7 @@ export function ScorecardEditor({ workflowId, node }: EditorProps) {
             {entries.map(([k, v]) => (
               <tr key={k}>
                 <td className="pr-1 pb-1">
-                  <input
-                    className={inputCls}
-                    value={k}
-                    onChange={(e) => setWeight(k, e.target.value, v)}
-                  />
+                  <input className={inputCls} value={k} onChange={(e) => setWeight(k, e.target.value, v)} />
                 </td>
                 <td className="pr-1 pb-1">
                   <input
@@ -85,10 +81,7 @@ export function ScorecardEditor({ workflowId, node }: EditorProps) {
             ))}
           </tbody>
         </table>
-        <button
-          className="mt-1 text-xs text-primary hover:underline"
-          onClick={addFactor}
-        >
+        <button className="mt-1 text-xs text-primary hover:underline" onClick={addFactor}>
           + Add factor
         </button>
       </Field>

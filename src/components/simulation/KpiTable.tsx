@@ -13,13 +13,55 @@ type Row = {
 };
 
 const ROWS: Row[] = [
-  { key: 'approval_rate', label: 'Approval rate', format: (v) => fmt.pct(v), delta: (b, c) => fmt.pp(c - b), direction: 'up-good' },
-  { key: 'bad_rate', label: 'Bad rate (sim 12m)', format: (v) => fmt.pct(v), delta: (b, c) => fmt.pp(c - b), direction: 'down-good' },
-  { key: 'avg_limit', label: 'Avg limit', format: (v) => fmt.money(v), delta: (b, c) => fmt.money(c - b), direction: 'up-good' },
-  { key: 'risk_adjusted_revenue', label: 'Risk-adj. revenue / app', format: (v) => fmt.money(v), delta: (b, c) => fmt.money(c - b), direction: 'up-good' },
-  { key: 'avg_apr', label: 'Avg APR', format: (v) => `${v.toFixed(2)}%`, delta: (b, c) => `${c - b >= 0 ? '+' : ''}${(c - b).toFixed(2)}pp`, direction: 'down-good' },
-  { key: 'auto_decision_rate', label: 'Auto-decision rate', format: (v) => fmt.pct(v), delta: (b, c) => fmt.pp(c - b), direction: 'up-good' },
-  { key: 'gini', label: 'Gini', format: (v) => v.toFixed(3), delta: (b, c) => `${c - b >= 0 ? '+' : ''}${(c - b).toFixed(3)}`, direction: 'up-good' },
+  {
+    key: 'approval_rate',
+    label: 'Approval rate',
+    format: (v) => fmt.pct(v),
+    delta: (b, c) => fmt.pp(c - b),
+    direction: 'up-good',
+  },
+  {
+    key: 'bad_rate',
+    label: 'Bad rate (sim 12m)',
+    format: (v) => fmt.pct(v),
+    delta: (b, c) => fmt.pp(c - b),
+    direction: 'down-good',
+  },
+  {
+    key: 'avg_limit',
+    label: 'Avg limit',
+    format: (v) => fmt.money(v),
+    delta: (b, c) => fmt.money(c - b),
+    direction: 'up-good',
+  },
+  {
+    key: 'risk_adjusted_revenue',
+    label: 'Risk-adj. revenue / app',
+    format: (v) => fmt.money(v),
+    delta: (b, c) => fmt.money(c - b),
+    direction: 'up-good',
+  },
+  {
+    key: 'avg_apr',
+    label: 'Avg APR',
+    format: (v) => `${v.toFixed(2)}%`,
+    delta: (b, c) => `${c - b >= 0 ? '+' : ''}${(c - b).toFixed(2)}pp`,
+    direction: 'down-good',
+  },
+  {
+    key: 'auto_decision_rate',
+    label: 'Auto-decision rate',
+    format: (v) => fmt.pct(v),
+    delta: (b, c) => fmt.pp(c - b),
+    direction: 'up-good',
+  },
+  {
+    key: 'gini',
+    label: 'Gini',
+    format: (v) => v.toFixed(3),
+    delta: (b, c) => `${c - b >= 0 ? '+' : ''}${(c - b).toFixed(3)}`,
+    direction: 'up-good',
+  },
 ];
 
 export function KpiTable() {
@@ -56,7 +98,8 @@ export function KpiTable() {
                 {rest.map((wr) => {
                   const val = wr.metrics[row.key] as number;
                   const d = val - baseVal;
-                  const good = (row.direction === 'up-good' && d > 0) || (row.direction === 'down-good' && d < 0);
+                  const good =
+                    (row.direction === 'up-good' && d > 0) || (row.direction === 'down-good' && d < 0);
                   const bad = d !== 0 && !good;
                   return (
                     <Fragment key={wr.workflowId}>

@@ -3,7 +3,7 @@ import type { Workflow } from '@/engine/workflow-types';
 const nodePos = (col: number, row: number) => ({ x: 120 + col * 240, y: 40 + row * 110 });
 
 const loanScorecardWeights = {
-  fico: -0.010,
+  fico: -0.01,
   dti: 2.4,
   utilization: 0.9,
   inquiries_6m: 0.12,
@@ -202,9 +202,7 @@ export const unsecuredLoanV2: Workflow = (() => {
     rules: { var: string; op: string; value: number | boolean }[];
     output_var: string;
   };
-  policyCfg.rules = policyCfg.rules.map((r) =>
-    r.var === 'dti' ? { ...r, value: 0.40 } : r,
-  );
+  policyCfg.rules = policyCfg.rules.map((r) => (r.var === 'dti' ? { ...r, value: 0.4 } : r));
   const scorecardNode = clone.nodes.find((n) => n.id === 'ln7')!;
   const scorecardCfg = scorecardNode.data.config as { weights: Record<string, number> };
   scorecardCfg.weights = { ...scorecardCfg.weights, dti: 2.8, delinquencies_24m: 1.0 };

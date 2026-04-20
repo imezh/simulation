@@ -19,11 +19,7 @@ export function BranchEditor({ workflowId, node }: EditorProps) {
     <>
       <LabelField workflowId={workflowId} node={node} />
       <Field label="Variable">
-        <input
-          className={inputCls}
-          value={cfg.var ?? ''}
-          onChange={(e) => patch({ var: e.target.value })}
-        />
+        <input className={inputCls} value={cfg.var ?? ''} onChange={(e) => patch({ var: e.target.value })} />
       </Field>
       <Field label="Bands">
         <table className="w-full text-xs">
@@ -50,7 +46,9 @@ export function BranchEditor({ workflowId, node }: EditorProps) {
                     className={inputCls}
                     type="number"
                     value={b.min ?? ''}
-                    onChange={(e) => setBand(idx, { min: e.target.value === '' ? undefined : Number(e.target.value) })}
+                    onChange={(e) =>
+                      setBand(idx, { min: e.target.value === '' ? undefined : Number(e.target.value) })
+                    }
                   />
                 </td>
                 <td className="pr-1 pb-1">
@@ -58,7 +56,9 @@ export function BranchEditor({ workflowId, node }: EditorProps) {
                     className={inputCls}
                     type="number"
                     value={b.max ?? ''}
-                    onChange={(e) => setBand(idx, { max: e.target.value === '' ? undefined : Number(e.target.value) })}
+                    onChange={(e) =>
+                      setBand(idx, { max: e.target.value === '' ? undefined : Number(e.target.value) })
+                    }
                   />
                 </td>
                 <td className="pb-1">

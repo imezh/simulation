@@ -24,10 +24,9 @@ export const useConstantsStore = create<State & Actions>()(
       activeSetId: null,
       upsertSet: (s) => set((st) => ({ sets: { ...st.sets, [s.id]: s } })),
       deleteSet: (id) =>
-        set((st) => {
-          const { [id]: _, ...rest } = st.sets;
-          return { sets: rest };
-        }),
+        set((st) => ({
+          sets: Object.fromEntries(Object.entries(st.sets).filter(([k]) => k !== id)),
+        })),
       setActive: (id) => set({ activeSetId: id }),
       updateValue: (setId, key, value) =>
         set((st) => {

@@ -2,8 +2,13 @@ import type { NodeExecutor } from '../workflow-types';
 
 const bureau_pull: NodeExecutor = (ctx) => {
   const a = ctx.applicant as {
-    fico: number; dti: number; utilization: number; inquiries_6m: number;
-    trade_lines: number; delinquencies_24m: number; bankruptcy_flag: boolean;
+    fico: number;
+    dti: number;
+    utilization: number;
+    inquiries_6m: number;
+    trade_lines: number;
+    delinquencies_24m: number;
+    bankruptcy_flag: boolean;
   };
   return {
     vars: {

@@ -7,11 +7,7 @@ export function ReasonCodes() {
   if (!run || run.workflowRuns.length === 0) return null;
 
   const [base, ...rest] = run.workflowRuns;
-  const codes = Array.from(
-    new Set(
-      run.workflowRuns.flatMap((wr) => Object.keys(wr.metrics.reason_codes)),
-    ),
-  );
+  const codes = Array.from(new Set(run.workflowRuns.flatMap((wr) => Object.keys(wr.metrics.reason_codes))));
   const sorted = codes
     .map((code) => ({
       code,

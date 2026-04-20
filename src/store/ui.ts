@@ -21,7 +21,6 @@ export const useUIStore = create<State & Actions>((set) => ({
   resultsDrawerOpen: false,
   setActiveProduct: (p) => set({ activeProduct: p }),
   setRightPanel: (r) => set({ rightPanel: r }),
-  setSelectedNode: (id) =>
-    set({ selectedNodeId: id, rightPanel: id ? 'node-settings' : 'closed' }),
+  setSelectedNode: (id) => set({ selectedNodeId: id, rightPanel: id ? 'node-settings' : 'closed' }),
   setResultsDrawerOpen: (open) => set({ resultsDrawerOpen: open }),
 }));

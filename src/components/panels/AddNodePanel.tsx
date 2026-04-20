@@ -65,7 +65,12 @@ export function AddNodePanel() {
             onClick={() => addNode(e)}
             className="flex w-full items-center gap-3 rounded-md p-2 text-left hover:bg-slate-50"
           >
-            <div className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-md', CATEGORY_PASTEL[e.category])}>
+            <div
+              className={cn(
+                'flex h-9 w-9 shrink-0 items-center justify-center rounded-md',
+                CATEGORY_PASTEL[e.category],
+              )}
+            >
               <e.icon size={16} />
             </div>
             <div className="min-w-0">

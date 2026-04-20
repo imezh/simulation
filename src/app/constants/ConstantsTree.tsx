@@ -24,9 +24,7 @@ export function ConstantsTree({ selected, onSelect }: Props) {
   return (
     <aside className="w-56 shrink-0 border-r border-border bg-surface overflow-y-auto">
       <div className="px-3 py-3">
-        <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary mb-2">
-          Groups
-        </p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary mb-2">Groups</p>
         {GROUPS.map((g) => {
           const specs = CONSTANT_SPECS.filter((s) => s.group === g);
           const isOpen = expanded[g];

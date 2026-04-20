@@ -47,16 +47,29 @@ function makeApplicant(rng: Rng, idx: number, ficoShift: number, pdMult: number)
 
   return {
     id: `A-${idx.toString().padStart(6, '0')}`,
-    age, income_monthly, employment, housing, tenure_years,
-    fico, dti, utilization, inquiries_6m, trade_lines,
-    delinquencies_24m, bankruptcy_flag, true_pd_12m, true_default_12m,
+    age,
+    income_monthly,
+    employment,
+    housing,
+    tenure_years,
+    fico,
+    dti,
+    utilization,
+    inquiries_6m,
+    trade_lines,
+    delinquencies_24m,
+    bankruptcy_flag,
+    true_pd_12m,
+    true_default_12m,
   };
 }
 
 export function generateDataset(preset: DatasetPreset, size: number, seed: number): Dataset {
   const meta = PRESET_META[preset];
   const rng = seedrandom(`${preset}:${seed}`);
-  const applicants = Array.from({ length: size }, (_, i) => makeApplicant(rng, i, meta.ficoShift, meta.pdMult));
+  const applicants = Array.from({ length: size }, (_, i) =>
+    makeApplicant(rng, i, meta.ficoShift, meta.pdMult),
+  );
   return { preset, label: meta.label, applicants, seed };
 }
 

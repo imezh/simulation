@@ -1,13 +1,24 @@
 import { useCallback, useMemo } from 'react';
 import {
-  ReactFlow, Background, BackgroundVariant, Controls, MiniMap,
-  addEdge, applyNodeChanges, applyEdgeChanges,
-  type Node, type Edge, type Connection, type NodeChange, type EdgeChange,
+  ReactFlow,
+  Background,
+  BackgroundVariant,
+  Controls,
+  MiniMap,
+  addEdge,
+  applyNodeChanges,
+  applyEdgeChanges,
+  type Node,
+  type Edge,
+  type Connection,
+  type NodeChange,
+  type EdgeChange,
   ReactFlowProvider,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { useWorkflowStore } from '@/store/workflows';
 import { useUIStore } from '@/store/ui';
+import type { WorkflowNode } from '@/engine/workflow-types';
 import { nodeTypes } from './nodes';
 
 type Props = { workflowId: string };
@@ -21,9 +32,22 @@ export function FlowCanvas({ workflowId }: Props) {
   const onNodesChange = useCallback(
     (changes: NodeChange[]) => {
       if (!wf) return;
-      const rfNodes = wf.nodes.map((n) => ({ id: n.id, type: n.type, position: n.position, data: n.data })) as Node[];
+      const rfNodes = wf.nodes.map((n) => ({
+        id: n.id,
+        type: n.type,
+        position: n.position,
+        data: n.data,
+      })) as Node[];
       const next = applyNodeChanges(changes, rfNodes);
-      updateNodes(workflowId, next.map((n) => ({ id: n.id, type: n.type as any, position: n.position, data: n.data as any })));
+      updateNodes(
+        workflowId,
+        next.map((n) => ({
+          id: n.id,
+          type: n.type as WorkflowNode['type'],
+          position: n.position,
+          data: n.data as WorkflowNode['data'],
+        })),
+      );
     },
     [wf, workflowId, updateNodes],
   );
@@ -40,7 +64,10 @@ export function FlowCanvas({ workflowId }: Props) {
   const onConnect = useCallback(
     (connection: Connection) => {
       if (!wf) return;
-      const next = addEdge({ ...connection, id: `e_${crypto.randomUUID().slice(0, 8)}` }, wf.edges as unknown as Edge[]);
+      const next = addEdge(
+        { ...connection, id: `e_${crypto.randomUUID().slice(0, 8)}` },
+        wf.edges as unknown as Edge[],
+      );
       updateEdges(workflowId, next as unknown as typeof wf.edges);
     },
     [wf, workflowId, updateEdges],
@@ -49,7 +76,13 @@ export function FlowCanvas({ workflowId }: Props) {
   const rfNodes = useMemo(
     () =>
       wf
-        ? wf.nodes.map((n) => ({ id: n.id, type: n.type, position: n.position, data: n.data, selected: false }))
+        ? wf.nodes.map((n) => ({
+            id: n.id,
+            type: n.type,
+            position: n.position,
+            data: n.data,
+            selected: false,
+          }))
         : [],
     [wf],
   );

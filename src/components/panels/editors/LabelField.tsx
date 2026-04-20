@@ -12,7 +12,12 @@ export function LabelField({ workflowId, node }: { workflowId: string; node: Wor
         value={node.data.label}
         onChange={(e) => {
           if (!wf) return;
-          upsert({ ...wf, nodes: wf.nodes.map((n) => (n.id === node.id ? { ...n, data: { ...n.data, label: e.target.value } } : n)) });
+          upsert({
+            ...wf,
+            nodes: wf.nodes.map((n) =>
+              n.id === node.id ? { ...n, data: { ...n.data, label: e.target.value } } : n,
+            ),
+          });
         }}
       />
     </Field>

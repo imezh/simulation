@@ -14,7 +14,8 @@ const MOCK_EXPERIMENTS: Experiment[] = [
   {
     id: 'exp_1',
     name: 'CC v3 champion/challenger',
-    hypothesis: 'Tightening DTI cutoff at 0.42 lowers bad rate by ≥30bp without dropping approval rate below 62%.',
+    hypothesis:
+      'Tightening DTI cutoff at 0.42 lowers bad rate by ≥30bp without dropping approval rate below 62%.',
     splitLabel: '70% v2 · 30% v3',
     guardrail: 'Bad rate ≤ v2 + 50bp',
     status: 'Running',
@@ -23,7 +24,8 @@ const MOCK_EXPERIMENTS: Experiment[] = [
   {
     id: 'exp_2',
     name: 'Loan v2 aggressive pricing',
-    hypothesis: 'Raising APR ceiling for score-band D adds RA-revenue without pushing early-default above 3%.',
+    hypothesis:
+      'Raising APR ceiling for score-band D adds RA-revenue without pushing early-default above 3%.',
     splitLabel: '90% v1 · 10% v2',
     guardrail: 'Early default ≤ 3%',
     status: 'Paused',

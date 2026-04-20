@@ -31,7 +31,9 @@ export default function SimulationsPage() {
         <div>
           <h1 className="text-lg font-semibold text-text-primary">Simulations</h1>
           <p className="mt-0.5 text-sm text-text-secondary">
-            {sorted.length === 0 ? 'No runs yet. Click Run simulation to generate one.' : `${sorted.length} run${sorted.length === 1 ? '' : 's'}`}
+            {sorted.length === 0
+              ? 'No runs yet. Click Run simulation to generate one.'
+              : `${sorted.length} run${sorted.length === 1 ? '' : 's'}`}
           </p>
         </div>
         {sorted.length > 0 && (
@@ -45,7 +47,10 @@ export default function SimulationsPage() {
         {sorted.map((run) => {
           const base = run.workflowRuns[0];
           return (
-            <div key={run.id} className="flex items-start gap-4 rounded-lg border border-border bg-surface p-4">
+            <div
+              key={run.id}
+              className="flex items-start gap-4 rounded-lg border border-border bg-surface p-4"
+            >
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 text-sm">
                   <span className="font-semibold text-text-primary">
@@ -53,7 +58,8 @@ export default function SimulationsPage() {
                   </span>
                   <span className="text-text-tertiary">·</span>
                   <span className="text-text-secondary">
-                    {PRESET_LABEL[run.datasetPreset] ?? run.datasetPreset} ({run.datasetSize.toLocaleString()})
+                    {PRESET_LABEL[run.datasetPreset] ?? run.datasetPreset} ({run.datasetSize.toLocaleString()}
+                    )
                   </span>
                   <span className="text-text-tertiary">·</span>
                   <span className="font-mono text-xs text-text-tertiary">seed {run.seed}</span>
@@ -64,16 +70,23 @@ export default function SimulationsPage() {
                 {base && (
                   <div className="mt-2 flex gap-4 text-xs text-text-secondary">
                     <span>
-                      Approval <span className="font-mono text-text-primary">{fmt.pct(base.metrics.approval_rate)}</span>
+                      Approval{' '}
+                      <span className="font-mono text-text-primary">
+                        {fmt.pct(base.metrics.approval_rate)}
+                      </span>
                     </span>
                     <span>
-                      Bad rate <span className="font-mono text-text-primary">{fmt.pct(base.metrics.bad_rate)}</span>
+                      Bad rate{' '}
+                      <span className="font-mono text-text-primary">{fmt.pct(base.metrics.bad_rate)}</span>
                     </span>
                     <span>
                       Gini <span className="font-mono text-text-primary">{base.metrics.gini.toFixed(3)}</span>
                     </span>
                     <span>
-                      Revenue/app <span className="font-mono text-text-primary">{fmt.money(base.metrics.risk_adjusted_revenue)}</span>
+                      Revenue/app{' '}
+                      <span className="font-mono text-text-primary">
+                        {fmt.money(base.metrics.risk_adjusted_revenue)}
+                      </span>
                     </span>
                   </div>
                 )}

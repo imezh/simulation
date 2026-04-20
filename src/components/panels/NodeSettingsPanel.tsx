@@ -1,3 +1,4 @@
+import { createElement } from 'react';
 import { X } from 'lucide-react';
 import { useWorkflowStore } from '@/store/workflows';
 import { useUIStore } from '@/store/ui';
@@ -11,7 +12,6 @@ export function NodeSettingsPanel() {
   const close = () => useUIStore.getState().setSelectedNode(null);
 
   if (!node || !wf) return null;
-  const Editor = editorFor(node.type);
 
   return (
     <div className="flex h-full w-96 flex-col border-l border-border bg-surface">
@@ -25,7 +25,7 @@ export function NodeSettingsPanel() {
         </button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
-        <Editor workflowId={wf.id} node={node} />
+        {createElement(editorFor(node.type), { workflowId: wf.id, node })}
       </div>
     </div>
   );

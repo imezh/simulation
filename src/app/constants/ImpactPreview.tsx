@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { ResponsiveContainer, LineChart, Line, Tooltip } from 'recharts';
 import { useConstantsStore } from '@/store/constants';
 import { useWorkflowStore } from '@/store/workflows';
@@ -36,7 +36,7 @@ function buildCards(base: AggregateMetrics | null, preview: AggregateMetrics | n
       baseline: pct(base.approval_rate),
       preview: pct(preview.approval_rate),
       delta: preview.approval_rate - base.approval_rate,
-      deltaFmt: `${(preview.approval_rate - base.approval_rate) >= 0 ? '+' : ''}${((preview.approval_rate - base.approval_rate) * 100).toFixed(1)}pp`,
+      deltaFmt: `${preview.approval_rate - base.approval_rate >= 0 ? '+' : ''}${((preview.approval_rate - base.approval_rate) * 100).toFixed(1)}pp`,
       positive: preview.approval_rate >= base.approval_rate,
     },
     {
@@ -44,7 +44,7 @@ function buildCards(base: AggregateMetrics | null, preview: AggregateMetrics | n
       baseline: pct(base.bad_rate),
       preview: pct(preview.bad_rate),
       delta: preview.bad_rate - base.bad_rate,
-      deltaFmt: `${(preview.bad_rate - base.bad_rate) >= 0 ? '+' : ''}${((preview.bad_rate - base.bad_rate) * 100).toFixed(1)}pp`,
+      deltaFmt: `${preview.bad_rate - base.bad_rate >= 0 ? '+' : ''}${((preview.bad_rate - base.bad_rate) * 100).toFixed(1)}pp`,
       positive: preview.bad_rate <= base.bad_rate,
     },
     {
@@ -52,7 +52,7 @@ function buildCards(base: AggregateMetrics | null, preview: AggregateMetrics | n
       baseline: money(base.risk_adjusted_revenue),
       preview: money(preview.risk_adjusted_revenue),
       delta: preview.risk_adjusted_revenue - base.risk_adjusted_revenue,
-      deltaFmt: `${(preview.risk_adjusted_revenue - base.risk_adjusted_revenue) >= 0 ? '+' : ''}${money(Math.abs(preview.risk_adjusted_revenue - base.risk_adjusted_revenue))}`,
+      deltaFmt: `${preview.risk_adjusted_revenue - base.risk_adjusted_revenue >= 0 ? '+' : ''}${money(Math.abs(preview.risk_adjusted_revenue - base.risk_adjusted_revenue))}`,
       positive: preview.risk_adjusted_revenue >= base.risk_adjusted_revenue,
     },
     {
@@ -60,7 +60,7 @@ function buildCards(base: AggregateMetrics | null, preview: AggregateMetrics | n
       baseline: pct(base.auto_decision_rate),
       preview: pct(preview.auto_decision_rate),
       delta: preview.auto_decision_rate - base.auto_decision_rate,
-      deltaFmt: `${(preview.auto_decision_rate - base.auto_decision_rate) >= 0 ? '+' : ''}${((preview.auto_decision_rate - base.auto_decision_rate) * 100).toFixed(1)}pp`,
+      deltaFmt: `${preview.auto_decision_rate - base.auto_decision_rate >= 0 ? '+' : ''}${((preview.auto_decision_rate - base.auto_decision_rate) * 100).toFixed(1)}pp`,
       positive: preview.auto_decision_rate >= base.auto_decision_rate,
     },
   ];
@@ -105,10 +105,15 @@ export function ImpactPreview() {
   // Ref-to-latest pattern: keep debounced wrapper stable across renders
   // while still dispatching to the freshest runPreview closure.
   const runRef = useRef(runPreview);
-  runRef.current = runPreview;
-  const debouncedRun = useRef(
-    debounce((overrides: Record<string, unknown>) => runRef.current(overrides), 300),
-  ).current;
+  useEffect(() => {
+    runRef.current = runPreview;
+  }, [runPreview]);
+  const debouncedRun = useMemo(
+    () =>
+      // eslint-disable-next-line react-hooks/refs -- ref is read inside the debounced callback (event time), not during render
+      debounce((overrides: Record<string, unknown>) => runRef.current(overrides), 300),
+    [],
+  );
 
   // Run baseline once on mount / product change
   useEffect(() => {
@@ -122,6 +127,7 @@ export function ImpactPreview() {
       constantsOverride: {},
     });
     const m = result.workflowRuns[0]?.metrics ?? null;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- baseline is seeded from an expensive simulation; caching via state is intentional
     setBaseline(m);
     setPreview(m);
     if (m) setHistory([{ ...m, label: 'baseline' }]);
@@ -146,9 +152,7 @@ export function ImpactPreview() {
       </div>
 
       <div className="p-4 space-y-3">
-        {loading && (
-          <p className="text-xs text-text-tertiary animate-pulse">Recalculating…</p>
-        )}
+        {loading && <p className="text-xs text-text-tertiary animate-pulse">Recalculating…</p>}
 
         {cards.length === 0 && !loading && (
           <p className="text-xs text-text-secondary">No workflows for product "{activeProduct}".</p>
@@ -161,11 +165,7 @@ export function ImpactPreview() {
               <span className="text-md font-semibold text-text-primary">{card.preview}</span>
               <span
                 className={`text-xs font-medium ${
-                  card.delta === 0
-                    ? 'text-text-secondary'
-                    : card.positive
-                    ? 'text-positive'
-                    : 'text-negative'
+                  card.delta === 0 ? 'text-text-secondary' : card.positive ? 'text-positive' : 'text-negative'
                 }`}
               >
                 {card.deltaFmt}
@@ -180,17 +180,8 @@ export function ImpactPreview() {
             <p className="text-xs text-text-secondary mb-2">Approval rate trend</p>
             <ResponsiveContainer width="100%" height={80}>
               <LineChart data={chartData}>
-                <Tooltip
-                  formatter={(v) => pct(Number(v))}
-                  contentStyle={{ fontSize: 11 }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="approval_rate"
-                  stroke="#5B4FE0"
-                  dot={false}
-                  strokeWidth={2}
-                />
+                <Tooltip formatter={(v) => pct(Number(v))} contentStyle={{ fontSize: 11 }} />
+                <Line type="monotone" dataKey="approval_rate" stroke="#5B4FE0" dot={false} strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
           </div>

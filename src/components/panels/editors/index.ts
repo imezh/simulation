@@ -15,15 +15,25 @@ export type EditorProps = { workflowId: string; node: WorkflowNode };
 
 export function editorFor(type: NodeType): FC<EditorProps> {
   switch (type) {
-    case 'split': return SplitEditor;
-    case 'scorecard': return ScorecardEditor;
-    case 'policy_rule': return PolicyRuleEditor;
-    case 'decision': return DecisionEditor;
-    case 'matrix_2d': return Matrix2DEditor;
-    case 'assignment': return AssignmentEditor;
-    case 'limit_calc': return LimitCalcEditor;
-    case 'pricing_tier': return PricingTierEditor;
-    case 'branch': return BranchEditor;
-    default: return LabelEditor;
+    case 'split':
+      return SplitEditor;
+    case 'scorecard':
+      return ScorecardEditor;
+    case 'policy_rule':
+      return PolicyRuleEditor;
+    case 'decision':
+      return DecisionEditor;
+    case 'matrix_2d':
+      return Matrix2DEditor;
+    case 'assignment':
+      return AssignmentEditor;
+    case 'limit_calc':
+      return LimitCalcEditor;
+    case 'pricing_tier':
+      return PricingTierEditor;
+    case 'branch':
+      return BranchEditor;
+    default:
+      return LabelEditor;
   }
 }

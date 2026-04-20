@@ -15,7 +15,7 @@ function nextNode(wf: Workflow, currentId: string, handle?: string): WorkflowNod
   const matched =
     handle !== undefined
       ? candidates.find((e) => e.sourceHandle === handle)
-      : candidates.find((e) => !e.sourceHandle) ?? candidates[0];
+      : (candidates.find((e) => !e.sourceHandle) ?? candidates[0]);
   if (!matched) throw new Error(`no edge from ${currentId} matches handle=${handle}`);
   const target = wf.nodes.find((n) => n.id === matched.target);
   if (!target) throw new Error(`edge target ${matched.target} not found`);

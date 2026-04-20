@@ -17,7 +17,10 @@ export default function ConstantsPage() {
   const setActive = useConstantsStore((s) => s.setActive);
 
   const activeSet = activeSetId ? sets[activeSetId] : null;
-  const allSets = useMemo(() => Object.values(sets).sort((a, b) => a.createdAt.localeCompare(b.createdAt)), [sets]);
+  const allSets = useMemo(
+    () => Object.values(sets).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+    [sets],
+  );
 
   const saveAs = () => {
     if (!activeSet) return;

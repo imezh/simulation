@@ -25,30 +25,37 @@ export const useWorkflowStore = create<State & Actions>()(
       activeWorkflowId: null,
       setActive: (id) => set({ activeWorkflowId: id }),
       upsertWorkflow: (wf) =>
-        set((s) => ({ workflows: { ...s.workflows, [wf.id]: { ...wf, updatedAt: new Date().toISOString() } } })),
+        set((s) => ({
+          workflows: { ...s.workflows, [wf.id]: { ...wf, updatedAt: new Date().toISOString() } },
+        })),
       deleteWorkflow: (id) =>
-        set((s) => {
-          const { [id]: _, ...rest } = s.workflows;
-          return { workflows: rest };
-        }),
+        set((s) => ({
+          workflows: Object.fromEntries(Object.entries(s.workflows).filter(([k]) => k !== id)),
+        })),
       updateNodes: (id, nodes) =>
         set((s) => {
           const wf = s.workflows[id];
           if (!wf) return {};
-          return { workflows: { ...s.workflows, [id]: { ...wf, nodes, updatedAt: new Date().toISOString() } } };
+          return {
+            workflows: { ...s.workflows, [id]: { ...wf, nodes, updatedAt: new Date().toISOString() } },
+          };
         }),
       updateEdges: (id, edges) =>
         set((s) => {
           const wf = s.workflows[id];
           if (!wf) return {};
-          return { workflows: { ...s.workflows, [id]: { ...wf, edges, updatedAt: new Date().toISOString() } } };
+          return {
+            workflows: { ...s.workflows, [id]: { ...wf, edges, updatedAt: new Date().toISOString() } },
+          };
         }),
       updateNodeConfig: (wfId, nodeId, config) =>
         set((s) => {
           const wf = s.workflows[wfId];
           if (!wf) return {};
           const nodes = wf.nodes.map((n) => (n.id === nodeId ? { ...n, data: { ...n.data, config } } : n));
-          return { workflows: { ...s.workflows, [wfId]: { ...wf, nodes, updatedAt: new Date().toISOString() } } };
+          return {
+            workflows: { ...s.workflows, [wfId]: { ...wf, nodes, updatedAt: new Date().toISOString() } },
+          };
         }),
       forkWorkflow: (id) => {
         const src = get().workflows[id];
@@ -67,8 +74,7 @@ export const useWorkflowStore = create<State & Actions>()(
         set((s) => ({ workflows: { ...s.workflows, [newId]: fork } }));
         return newId;
       },
-      listByProduct: (product) =>
-        Object.values(get().workflows).filter((w) => w.product === product),
+      listByProduct: (product) => Object.values(get().workflows).filter((w) => w.product === product),
     }),
     { name: 'sg-workflows' },
   ),

@@ -12,7 +12,10 @@ export function SplitNode({ data, selected }: NodeProps<SplitNodeType>) {
       categoryLabel="Split"
       title={data.label}
       selected={selected}
-      handles={[{ id: 'yes', label: 'Yes' }, { id: 'no', label: 'No' }]}
+      handles={[
+        { id: 'yes', label: 'Yes' },
+        { id: 'no', label: 'No' },
+      ]}
     />
   );
 }

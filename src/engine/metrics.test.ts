@@ -4,14 +4,30 @@ import type { ExecutionTrace } from './workflow-types';
 import type { Applicant } from './types';
 
 const mkApp = (over: Partial<Applicant>): Applicant => ({
-  id: 'x', age: 30, income_monthly: 4000, employment: 'full', housing: 'rent',
-  tenure_years: 3, fico: 700, dti: 0.3, utilization: 0.4, inquiries_6m: 1,
-  trade_lines: 5, delinquencies_24m: 0, bankruptcy_flag: false,
-  true_pd_12m: 0.05, true_default_12m: false, ...over,
+  id: 'x',
+  age: 30,
+  income_monthly: 4000,
+  employment: 'full',
+  housing: 'rent',
+  tenure_years: 3,
+  fico: 700,
+  dti: 0.3,
+  utilization: 0.4,
+  inquiries_6m: 1,
+  trade_lines: 5,
+  delinquencies_24m: 0,
+  bankruptcy_flag: false,
+  true_pd_12m: 0.05,
+  true_default_12m: false,
+  ...over,
 });
 
 const mkTrace = (over: Partial<ExecutionTrace>): ExecutionTrace => ({
-  applicantId: 'x', nodePath: [], vars: {}, decision: 'approve', ...over,
+  applicantId: 'x',
+  nodePath: [],
+  vars: {},
+  decision: 'approve',
+  ...over,
 });
 
 describe('aggregate', () => {

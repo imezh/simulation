@@ -27,8 +27,7 @@ export const useSimulationStore = create<State & Actions>()(
     (set) => ({
       runs: {},
       latestRunId: null,
-      addRun: (r) =>
-        set((s) => ({ runs: { ...s.runs, [r.id]: r }, latestRunId: r.id })),
+      addRun: (r) => set((s) => ({ runs: { ...s.runs, [r.id]: r }, latestRunId: r.id })),
       clear: () => set({ runs: {}, latestRunId: null }),
     }),
     {

@@ -1,12 +1,24 @@
 export type NodeCategory = 'flow' | 'compute' | 'integration' | 'model' | 'output';
 
 export type NodeType =
-  | 'start' | 'end'
-  | 'split' | 'branch'
-  | 'assignment' | 'rule' | 'decision_table' | 'scorecard' | 'matrix_2d'
-  | 'bureau_pull' | 'fraud_check' | 'internal_data' | 'alt_data'
-  | 'ml_model' | 'policy_rule'
-  | 'decision' | 'limit_calc' | 'pricing_tier';
+  | 'start'
+  | 'end'
+  | 'split'
+  | 'branch'
+  | 'assignment'
+  | 'rule'
+  | 'decision_table'
+  | 'scorecard'
+  | 'matrix_2d'
+  | 'bureau_pull'
+  | 'fraud_check'
+  | 'internal_data'
+  | 'alt_data'
+  | 'ml_model'
+  | 'policy_rule'
+  | 'decision'
+  | 'limit_calc'
+  | 'pricing_tier';
 
 export type WorkflowNode = {
   id: string;

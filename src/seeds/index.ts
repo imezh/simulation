@@ -6,8 +6,10 @@ import type { Workflow } from '@/engine/workflow-types';
 import type { ConstantsSet } from '@/store/constants';
 
 export const SEED_WORKFLOWS: Workflow[] = [
-  creditCardV2, creditCardV3,
-  unsecuredLoanV1, unsecuredLoanV2,
+  creditCardV2,
+  creditCardV3,
+  unsecuredLoanV1,
+  unsecuredLoanV2,
   bnplV1,
 ];
 

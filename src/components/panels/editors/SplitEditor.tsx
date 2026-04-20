@@ -13,7 +13,10 @@ export function SplitEditor({ workflowId, node }: EditorProps) {
   return (
     <>
       <LabelField workflowId={workflowId} node={node} />
-      <Field label="Expression" hint="Boolean JS expression. Returns true → 'yes' handle, false → 'no' handle.">
+      <Field
+        label="Expression"
+        hint="Boolean JS expression. Returns true → 'yes' handle, false → 'no' handle."
+      >
         <input
           className={inputCls + ' font-mono'}
           value={cfg.expression ?? ''}

@@ -39,10 +39,18 @@ export function Matrix2DEditor({ workflowId, node }: EditorProps) {
     <>
       <LabelField workflowId={workflowId} node={node} />
       <Field label="X variable">
-        <input className={inputCls} value={cfg.x_var ?? ''} onChange={(e) => patch({ x_var: e.target.value })} />
+        <input
+          className={inputCls}
+          value={cfg.x_var ?? ''}
+          onChange={(e) => patch({ x_var: e.target.value })}
+        />
       </Field>
       <Field label="Y variable">
-        <input className={inputCls} value={cfg.y_var ?? ''} onChange={(e) => patch({ y_var: e.target.value })} />
+        <input
+          className={inputCls}
+          value={cfg.y_var ?? ''}
+          onChange={(e) => patch({ y_var: e.target.value })}
+        />
       </Field>
       <Field label="X bins (comma-separated thresholds)" hint="e.g. 0.1, 0.3, 0.6">
         <input
@@ -85,7 +93,11 @@ export function Matrix2DEditor({ workflowId, node }: EditorProps) {
         )}
       </Field>
       <Field label="Output variable">
-        <input className={inputCls} value={cfg.output_var ?? ''} onChange={(e) => patch({ output_var: e.target.value })} />
+        <input
+          className={inputCls}
+          value={cfg.output_var ?? ''}
+          onChange={(e) => patch({ output_var: e.target.value })}
+        />
       </Field>
     </>
   );

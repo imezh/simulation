@@ -39,7 +39,11 @@ export function PricingTierEditor({ workflowId, node }: EditorProps) {
             {tiers.map((t, idx) => (
               <tr key={idx}>
                 <td className="pr-1 pb-1">
-                  <input className={inputCls} value={t.band} onChange={(e) => setTier(idx, { band: e.target.value })} />
+                  <input
+                    className={inputCls}
+                    value={t.band}
+                    onChange={(e) => setTier(idx, { band: e.target.value })}
+                  />
                 </td>
                 <td className="pr-1 pb-1">
                   <input

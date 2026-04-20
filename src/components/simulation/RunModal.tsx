@@ -95,7 +95,9 @@ export function RunModalTrigger() {
             </div>
           </div>
           <div>
-            <div className="mb-2 text-[11px] font-medium uppercase tracking-wide text-text-secondary">Dataset</div>
+            <div className="mb-2 text-[11px] font-medium uppercase tracking-wide text-text-secondary">
+              Dataset
+            </div>
             <select
               className="w-full rounded-md border border-border bg-surface px-2 py-1.5 text-sm focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary-ring"
               value={preset}
@@ -109,7 +111,9 @@ export function RunModalTrigger() {
             </select>
           </div>
           <div>
-            <div className="mb-2 text-[11px] font-medium uppercase tracking-wide text-text-secondary">Random seed</div>
+            <div className="mb-2 text-[11px] font-medium uppercase tracking-wide text-text-secondary">
+              Random seed
+            </div>
             <input
               type="number"
               className="w-40 rounded-md border border-border bg-surface px-2 py-1.5 font-mono text-sm focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary-ring"

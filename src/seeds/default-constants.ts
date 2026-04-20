@@ -14,7 +14,7 @@ export const defaultConstants: ConstantsSet = {
     'scorecard.pdo': 20,
     'scorecard.base_score': 600,
     'pricing.risk_markup_bp': 250,
-    'limits.base_multiplier': 0.30,
+    'limits.base_multiplier': 0.3,
     'limits.affordability_haircut': 0.85,
     'limits.max_exposure': 50000,
   },

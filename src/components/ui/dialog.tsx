@@ -59,7 +59,11 @@ export const DialogTitle = forwardRef<
   HTMLHeadingElement,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
 >(({ className, ...props }, ref) => (
-  <DialogPrimitive.Title ref={ref} className={cn('text-base font-semibold text-text-primary', className)} {...props} />
+  <DialogPrimitive.Title
+    ref={ref}
+    className={cn('text-base font-semibold text-text-primary', className)}
+    {...props}
+  />
 ));
 DialogTitle.displayName = 'DialogTitle';
 
@@ -67,6 +71,10 @@ export const DialogDescription = forwardRef<
   HTMLParagraphElement,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
 >(({ className, ...props }, ref) => (
-  <DialogPrimitive.Description ref={ref} className={cn('mt-1 text-sm text-text-secondary', className)} {...props} />
+  <DialogPrimitive.Description
+    ref={ref}
+    className={cn('mt-1 text-sm text-text-secondary', className)}
+    {...props}
+  />
 ));
 DialogDescription.displayName = 'DialogDescription';
