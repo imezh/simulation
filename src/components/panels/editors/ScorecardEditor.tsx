@@ -20,11 +20,24 @@ export function ScorecardEditor({ workflowId, node }: EditorProps) {
   const entries = Object.entries(weights);
 
   const setWeight = (key: string, newKey: string, val: number) => {
+    // Guard: renaming to an existing, different key would silently merge.
+    if (newKey !== key && newKey !== '' && Object.prototype.hasOwnProperty.call(weights, newKey)) return;
     const next: Record<string, number> = {};
     for (const [k, v] of Object.entries(weights)) {
       next[k === key ? newKey : k] = k === key ? val : v;
     }
     patch({ weights: next });
+  };
+
+  const addFactor = () => {
+    // Use unique placeholder so repeated clicks don't collide on empty-string key.
+    let i = 1;
+    let placeholder = 'new_factor';
+    while (Object.prototype.hasOwnProperty.call(weights, placeholder)) {
+      i += 1;
+      placeholder = `new_factor_${i}`;
+    }
+    patch({ weights: { ...weights, [placeholder]: 0 } });
   };
 
   const removeWeight = (key: string) => {
@@ -74,7 +87,7 @@ export function ScorecardEditor({ workflowId, node }: EditorProps) {
         </table>
         <button
           className="mt-1 text-xs text-primary hover:underline"
-          onClick={() => patch({ weights: { ...weights, '': 0 } })}
+          onClick={addFactor}
         >
           + Add factor
         </button>
