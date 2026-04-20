@@ -4,21 +4,13 @@ import { CATALOG, type CatalogEntry } from './node-catalog';
 import { useWorkflowStore } from '@/store/workflows';
 import { useUIStore } from '@/store/ui';
 import { cn } from '@/lib/utils';
-
-const pastel = {
-  flow: 'bg-pastel-flow text-violet-700',
-  compute: 'bg-pastel-compute text-pink-700',
-  integration: 'bg-pastel-integration text-sky-700',
-  model: 'bg-pastel-model text-emerald-700',
-  output: 'bg-pastel-output text-amber-700',
-};
+import { CATEGORY_PASTEL } from '@/lib/category-colors';
 
 export function AddNodePanel() {
   const [q, setQ] = useState('');
   const close = () => useUIStore.getState().setRightPanel('closed');
   const activeId = useWorkflowStore((s) => s.activeWorkflowId);
   const updateNodes = useWorkflowStore((s) => s.updateNodes);
-  const wf = useWorkflowStore((s) => (activeId ? s.workflows[activeId] : null));
 
   const filtered = useMemo(
     () =>
@@ -31,15 +23,18 @@ export function AddNodePanel() {
   );
 
   const addNode = (entry: CatalogEntry) => {
-    if (!wf || !activeId) return;
-    const nextId = `n_${crypto.randomUUID().slice(0, 6)}`;
+    if (!activeId) return;
+    // Read freshest nodes to avoid stale-closure on rapid clicks.
+    const current = useWorkflowStore.getState().workflows[activeId];
+    if (!current) return;
+    const nextId = `n_${crypto.randomUUID().slice(0, 8)}`;
     updateNodes(activeId, [
-      ...wf.nodes,
+      ...current.nodes,
       {
         id: nextId,
         type: entry.type,
         position: { x: 80, y: 80 },
-        data: { label: entry.title, config: { ...entry.defaultConfig } },
+        data: { label: entry.title, config: structuredClone(entry.defaultConfig) },
       },
     ]);
   };
@@ -70,7 +65,7 @@ export function AddNodePanel() {
             onClick={() => addNode(e)}
             className="flex w-full items-center gap-3 rounded-md p-2 text-left hover:bg-slate-50"
           >
-            <div className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-md', pastel[e.category])}>
+            <div className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-md', CATEGORY_PASTEL[e.category])}>
               <e.icon size={16} />
             </div>
             <div className="min-w-0">

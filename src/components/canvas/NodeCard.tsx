@@ -1,23 +1,17 @@
 import { Handle, Position } from '@xyflow/react';
 import { cn } from '@/lib/utils';
+import { CATEGORY_PASTEL } from '@/lib/category-colors';
 import type { LucideIcon } from 'lucide-react';
+import type { NodeCategory } from '@/engine/workflow-types';
 
 type Props = {
   icon: LucideIcon;
-  category: 'flow' | 'compute' | 'integration' | 'model' | 'output';
+  category: NodeCategory;
   categoryLabel: string;
   title: string;
   selected?: boolean;
   handles?: { id: string; label?: string; position?: 'bottom' | 'right' }[];
   showTargetHandle?: boolean;
-};
-
-const pastel = {
-  flow: 'bg-pastel-flow text-violet-700',
-  compute: 'bg-pastel-compute text-pink-700',
-  integration: 'bg-pastel-integration text-sky-700',
-  model: 'bg-pastel-model text-emerald-700',
-  output: 'bg-pastel-output text-amber-700',
 };
 
 export function NodeCard({
@@ -33,7 +27,7 @@ export function NodeCard({
       {showTargetHandle && (
         <Handle type="target" position={Position.Top} className="!h-2 !w-2 !border-0 !bg-slate-300" />
       )}
-      <div className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-md', pastel[category])}>
+      <div className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-md', CATEGORY_PASTEL[category])}>
         <Icon size={16} />
       </div>
       <div className="min-w-0">
