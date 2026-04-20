@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import {
   ReactFlow, Background, BackgroundVariant, Controls, MiniMap,
   addEdge, applyNodeChanges, applyEdgeChanges,
@@ -46,21 +46,41 @@ export function FlowCanvas({ workflowId }: Props) {
     [wf, workflowId, updateEdges],
   );
 
+  const rfNodes = useMemo(
+    () =>
+      wf
+        ? wf.nodes.map((n) => ({ id: n.id, type: n.type, position: n.position, data: n.data, selected: false }))
+        : [],
+    [wf],
+  );
+
+  const rfEdges = useMemo(
+    () =>
+      wf
+        ? wf.edges.map((e) => ({
+            id: e.id,
+            source: e.source,
+            target: e.target,
+            sourceHandle: e.sourceHandle,
+            label: e.label,
+            type: 'smoothstep',
+            style: { stroke: '#CBD5E1', strokeWidth: 1.5 },
+            labelBgStyle: { fill: '#FFFFFF', fillOpacity: 1 },
+            labelStyle: { fill: '#64748B', fontSize: 11, fontWeight: 500 },
+            labelBgPadding: [6, 3] as [number, number],
+          }))
+        : [],
+    [wf],
+  );
+
   if (!wf) return <div className="p-6 text-text-secondary">Workflow not found.</div>;
 
   return (
     <ReactFlowProvider>
       <div className="h-full w-full">
         <ReactFlow
-          nodes={wf.nodes.map((n) => ({ id: n.id, type: n.type, position: n.position, data: n.data, selected: false }))}
-          edges={wf.edges.map((e) => ({
-            id: e.id, source: e.source, target: e.target, sourceHandle: e.sourceHandle,
-            label: e.label, type: 'smoothstep',
-            style: { stroke: '#CBD5E1', strokeWidth: 1.5 },
-            labelBgStyle: { fill: '#FFFFFF', fillOpacity: 1 },
-            labelStyle: { fill: '#64748B', fontSize: 11, fontWeight: 500 },
-            labelBgPadding: [6, 3] as [number, number],
-          }))}
+          nodes={rfNodes}
+          edges={rfEdges}
           nodeTypes={nodeTypes}
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
