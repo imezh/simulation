@@ -12,8 +12,8 @@ const cmp = (a: unknown, op: string, b: unknown) => {
     case '<=': return Number(a) <= Number(b);
     case '>': return Number(a) > Number(b);
     case '<': return Number(a) < Number(b);
-    case '==': return a === b;
-    case '!=': return a !== b;
+    case '==': return a == b;
+    case '!=': return a != b;
     default: return false;
   }
 };

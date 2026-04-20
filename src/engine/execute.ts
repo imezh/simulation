@@ -39,15 +39,16 @@ export function executeWorkflow(
     const result = exec(ctx, current);
     if (result.vars) Object.assign(ctx.vars, result.vars);
     if (result.terminate) {
+      const rawLimit = Number(ctx.vars.credit_limit ?? ctx.vars.approved_amount);
+      const rawApr = Number(ctx.vars.apr ?? ctx.vars.assigned_apr);
       return {
         applicantId: String(applicant.id ?? ''),
         nodePath: path,
         vars: { ...ctx.vars },
         decision: result.terminate.decision,
         reason_code: result.terminate.reason_code,
-        assigned_limit:
-          Number(ctx.vars.credit_limit ?? ctx.vars.approved_amount) || undefined,
-        assigned_apr: Number(ctx.vars.apr ?? ctx.vars.assigned_apr) || undefined,
+        assigned_limit: Number.isFinite(rawLimit) ? rawLimit : undefined,
+        assigned_apr: Number.isFinite(rawApr) ? rawApr : undefined,
       };
     }
     current = nextNode(wf, current.id, result.nextHandle);
