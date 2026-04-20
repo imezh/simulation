@@ -48,20 +48,20 @@ function buildCards(base: AggregateMetrics | null, preview: AggregateMetrics | n
       positive: preview.bad_rate <= base.bad_rate,
     },
     {
-      label: 'Avg limit',
-      baseline: money(base.avg_limit),
-      preview: money(preview.avg_limit),
-      delta: preview.avg_limit - base.avg_limit,
-      deltaFmt: `${(preview.avg_limit - base.avg_limit) >= 0 ? '+' : ''}${money(Math.abs(preview.avg_limit - base.avg_limit))}`,
-      positive: preview.avg_limit >= base.avg_limit,
-    },
-    {
-      label: 'RA Revenue',
+      label: 'RA Revenue / app',
       baseline: money(base.risk_adjusted_revenue),
       preview: money(preview.risk_adjusted_revenue),
       delta: preview.risk_adjusted_revenue - base.risk_adjusted_revenue,
       deltaFmt: `${(preview.risk_adjusted_revenue - base.risk_adjusted_revenue) >= 0 ? '+' : ''}${money(Math.abs(preview.risk_adjusted_revenue - base.risk_adjusted_revenue))}`,
       positive: preview.risk_adjusted_revenue >= base.risk_adjusted_revenue,
+    },
+    {
+      label: 'Auto-decision rate',
+      baseline: pct(base.auto_decision_rate),
+      preview: pct(preview.auto_decision_rate),
+      delta: preview.auto_decision_rate - base.auto_decision_rate,
+      deltaFmt: `${(preview.auto_decision_rate - base.auto_decision_rate) >= 0 ? '+' : ''}${((preview.auto_decision_rate - base.auto_decision_rate) * 100).toFixed(1)}pp`,
+      positive: preview.auto_decision_rate >= base.auto_decision_rate,
     },
   ];
 }
@@ -85,7 +85,7 @@ export function ImpactPreview() {
       try {
         const result = runSimulation({
           workflows,
-          datasetPreset: 'current_sample',
+          datasetPreset: 'historical_q4',
           datasetSize: DATASET_SIZE,
           seed: SEED,
           constantsOverride: overrides,
@@ -102,7 +102,13 @@ export function ImpactPreview() {
     [activeProduct, listByProduct],
   );
 
-  const debouncedRun = useRef(debounce(runPreview, 300)).current;
+  // Ref-to-latest pattern: keep debounced wrapper stable across renders
+  // while still dispatching to the freshest runPreview closure.
+  const runRef = useRef(runPreview);
+  runRef.current = runPreview;
+  const debouncedRun = useRef(
+    debounce((overrides: Record<string, unknown>) => runRef.current(overrides), 300),
+  ).current;
 
   // Run baseline once on mount / product change
   useEffect(() => {
@@ -110,7 +116,7 @@ export function ImpactPreview() {
     if (workflows.length === 0) return;
     const result = runSimulation({
       workflows,
-      datasetPreset: 'current_sample',
+      datasetPreset: 'historical_q4',
       datasetSize: DATASET_SIZE,
       seed: SEED,
       constantsOverride: {},

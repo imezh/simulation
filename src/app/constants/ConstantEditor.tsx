@@ -102,11 +102,14 @@ export function ConstantEditor({ group }: Props) {
 
                 <input
                   type="range"
-                  value={value}
-                  min={min}
-                  max={max}
-                  step={step}
-                  onChange={(e) => handleChange(Number(e.target.value))}
+                  value={spec.type === 'percentage' ? Number((value * 100).toFixed(4)) : value}
+                  min={spec.type === 'percentage' ? min * 100 : min}
+                  max={spec.type === 'percentage' ? max * 100 : max}
+                  step={spec.type === 'percentage' ? step * 100 : step}
+                  onChange={(e) => {
+                    const v = Number(e.target.value);
+                    handleChange(spec.type === 'percentage' ? v / 100 : v);
+                  }}
                   className="flex-1 accent-primary"
                 />
               </div>
