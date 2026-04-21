@@ -1,6 +1,6 @@
 import type { Workflow } from '@/engine/workflow-types';
 
-const nodePos = (col: number, row: number) => ({ x: 120 + col * 240, y: 40 + row * 110 });
+const nodePos = (col: number, row: number) => ({ x: 80 + row * 260, y: 80 + col * 110 });
 
 export const bnplV1: Workflow = {
   id: 'wf_bnpl_v1',

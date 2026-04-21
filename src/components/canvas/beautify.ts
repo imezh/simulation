@@ -1,8 +1,8 @@
 import type { WorkflowEdge, WorkflowNode } from '@/engine/workflow-types';
 
 type Options = {
-  colGap?: number;
-  rowGap?: number;
+  rankGap?: number;
+  laneGap?: number;
   originX?: number;
   originY?: number;
 };
@@ -12,7 +12,7 @@ export function beautifyLayout(
   edges: WorkflowEdge[],
   opts: Options = {},
 ): WorkflowNode[] {
-  const { colGap = 260, rowGap = 120, originX = 120, originY = 40 } = opts;
+  const { rankGap = 280, laneGap = 110, originX = 80, originY = 80 } = opts;
   if (nodes.length === 0) return nodes;
 
   const byId = new Map(nodes.map((n) => [n.id, n]));
@@ -59,19 +59,21 @@ export function beautifyLayout(
     bucket.push(n);
     byRank.set(r, bucket);
   }
+  // Preserve original top-to-bottom ordering within a rank so lanes don't
+  // shuffle randomly between runs.
   for (const bucket of byRank.values()) {
-    bucket.sort((a, b) => a.position.x - b.position.x || a.id.localeCompare(b.id));
+    bucket.sort((a, b) => a.position.y - b.position.y || a.id.localeCompare(b.id));
   }
 
-  const maxWidth = Math.max(...Array.from(byRank.values()).map((b) => b.length));
-  const canvasWidth = (maxWidth - 1) * colGap;
+  const maxLanes = Math.max(...Array.from(byRank.values()).map((b) => b.length));
+  const canvasHeight = (maxLanes - 1) * laneGap;
 
   const positions = new Map<string, { x: number; y: number }>();
   for (const [r, bucket] of byRank.entries()) {
-    const rowWidth = (bucket.length - 1) * colGap;
-    const leftOffset = originX + (canvasWidth - rowWidth) / 2;
+    const colHeight = (bucket.length - 1) * laneGap;
+    const topOffset = originY + (canvasHeight - colHeight) / 2;
     bucket.forEach((n, i) => {
-      positions.set(n.id, { x: Math.round(leftOffset + i * colGap), y: originY + r * rowGap });
+      positions.set(n.id, { x: originX + r * rankGap, y: Math.round(topOffset + i * laneGap) });
     });
   }
 

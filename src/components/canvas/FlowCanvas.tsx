@@ -6,6 +6,7 @@ import {
   Controls,
   MiniMap,
   Panel,
+  Position,
   addEdge,
   useNodesState,
   useEdgesState,
@@ -56,6 +57,8 @@ function toRFNodes(nodes: WorkflowNode[]): Node[] {
     type: n.type,
     position: n.position,
     data: n.data,
+    sourcePosition: Position.Right,
+    targetPosition: Position.Left,
   }));
 }
 

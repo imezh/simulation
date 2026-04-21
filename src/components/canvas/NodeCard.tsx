@@ -31,7 +31,7 @@ export function NodeCard({
       )}
     >
       {showTargetHandle && (
-        <Handle type="target" position={Position.Top} className="!h-2 !w-2 !border-0 !bg-slate-300" />
+        <Handle type="target" position={Position.Left} className="!h-2 !w-2 !border-0 !bg-slate-300" />
       )}
       <div
         className={cn(
@@ -52,8 +52,8 @@ export function NodeCard({
           key={h.id}
           id={h.id}
           type="source"
-          position={Position.Bottom}
-          style={{ left: `${((i + 1) * 100) / (handles.length + 1)}%` }}
+          position={Position.Right}
+          style={{ top: `${((i + 1) * 100) / (handles.length + 1)}%` }}
           className="!h-2 !w-2 !border-0 !bg-slate-300"
         />
       ))}

@@ -25,25 +25,24 @@ test('Beautify button aligns nodes into a regular grid', async ({ page }) => {
   await page.getByRole('button', { name: /Beautify/i }).click();
   await page.waitForTimeout(700);
 
-  // After beautify: same rank means same Y in persisted store; pick two source nodes
-  // of the first edge and check both endpoints sit on canonical grid Y positions.
-  const positions = await page.evaluate(() => {
+  // After beautify (horizontal flow): X is determined by rank and must land on the grid
+  // originX + k * rankGap. Y is lane-centred, so we don't assert a strict grid on it.
+  const xs = await page.evaluate(() => {
     const raw = localStorage.getItem('sg-workflows');
     if (!raw) return null;
     const state = JSON.parse(raw).state;
-    const wf = Object.values<{ nodes: { position: { y: number } }[] }>(state.workflows).find(
+    const wf = Object.values<{ nodes: { position: { x: number } }[] }>(state.workflows).find(
       (w) => w.nodes.length > 0,
     );
-    return wf?.nodes.map((n) => n.position.y) ?? [];
+    return wf?.nodes.map((n) => n.position.x) ?? [];
   });
-  expect(positions.length).toBeGreaterThan(0);
+  expect(xs.length).toBeGreaterThan(0);
 
-  // Every y coordinate after beautify must be on a row-gap multiple relative to originY (40).
-  const rowGap = 120;
-  const originY = 40;
-  for (const y of positions) {
-    const offset = y - originY;
-    expect(offset % rowGap, `y=${y} is not on a grid row`).toBe(0);
+  const rankGap = 280;
+  const originX = 80;
+  for (const x of xs) {
+    const offset = x - originX;
+    expect(offset % rankGap, `x=${x} is not on a grid rank`).toBe(0);
   }
 
   expect(errors).toEqual([]);
