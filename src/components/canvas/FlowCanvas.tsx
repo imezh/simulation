@@ -5,22 +5,48 @@ import {
   BackgroundVariant,
   Controls,
   MiniMap,
+  Panel,
   addEdge,
   useNodesState,
   useEdgesState,
+  useReactFlow,
   type Node,
   type Edge,
   type Connection,
   ReactFlowProvider,
 } from '@xyflow/react';
+import { Sparkles } from 'lucide-react';
 import '@xyflow/react/dist/style.css';
 import { useWorkflowStore } from '@/store/workflows';
 import { useUIStore } from '@/store/ui';
 import type { WorkflowNode, WorkflowEdge } from '@/engine/workflow-types';
 import { nodeTypes } from './nodes';
 import { InsertableEdge } from './InsertableEdge';
+import { beautifyLayout } from './beautify';
 
 const edgeTypes = { insertable: InsertableEdge };
+
+function BeautifyButton({ workflowId }: { workflowId: string }) {
+  const rf = useReactFlow();
+  const onClick = () => {
+    const store = useWorkflowStore.getState();
+    const wf = store.workflows[workflowId];
+    if (!wf) return;
+    const next = beautifyLayout(wf.nodes, wf.edges);
+    store.updateNodes(workflowId, next);
+    setTimeout(() => rf.fitView({ padding: 0.2, duration: 400 }), 60);
+  };
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="inline-flex h-[26px] items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 text-xs font-medium text-text-primary shadow-card hover:border-primary hover:text-primary"
+    >
+      <Sparkles size={13} />
+      Beautify
+    </button>
+  );
+}
 
 type Props = { workflowId: string };
 
@@ -177,6 +203,9 @@ export function FlowCanvas({ workflowId }: Props) {
           <Background variant={BackgroundVariant.Dots} gap={16} size={1} color="#E2E4EB" />
           <Controls className="!bg-surface !shadow-card" showInteractive={false} />
           <MiniMap pannable zoomable className="!bg-surface !shadow-card" />
+          <Panel position="bottom-left" style={{ left: 34 }}>
+            <BeautifyButton workflowId={workflowId} />
+          </Panel>
         </ReactFlow>
       </div>
     </ReactFlowProvider>
