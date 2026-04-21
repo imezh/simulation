@@ -11,6 +11,9 @@ export function AddNodePanel() {
   const close = () => useUIStore.getState().setRightPanel('closed');
   const activeId = useWorkflowStore((s) => s.activeWorkflowId);
   const updateNodes = useWorkflowStore((s) => s.updateNodes);
+  const insertBetween = useWorkflowStore((s) => s.insertNodeBetween);
+  const insertEdgeId = useUIStore((s) => s.insertEdgeId);
+  const clearInsertEdge = useUIStore((s) => s.clearInsertEdge);
 
   const filtered = useMemo(
     () =>
@@ -24,25 +27,28 @@ export function AddNodePanel() {
 
   const addNode = (entry: CatalogEntry) => {
     if (!activeId) return;
-    // Read freshest nodes to avoid stale-closure on rapid clicks.
+    const nextId = `n_${crypto.randomUUID().slice(0, 8)}`;
+    const node = {
+      id: nextId,
+      type: entry.type,
+      position: { x: 80, y: 80 },
+      data: { label: entry.title, config: structuredClone(entry.defaultConfig) },
+    };
+    if (insertEdgeId) {
+      insertBetween(activeId, insertEdgeId, node);
+      clearInsertEdge();
+      close();
+      return;
+    }
     const current = useWorkflowStore.getState().workflows[activeId];
     if (!current) return;
-    const nextId = `n_${crypto.randomUUID().slice(0, 8)}`;
-    updateNodes(activeId, [
-      ...current.nodes,
-      {
-        id: nextId,
-        type: entry.type,
-        position: { x: 80, y: 80 },
-        data: { label: entry.title, config: structuredClone(entry.defaultConfig) },
-      },
-    ]);
+    updateNodes(activeId, [...current.nodes, node]);
   };
 
   return (
     <div className="flex h-full w-80 flex-col border-l border-border bg-surface">
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
-        <h2 className="text-sm font-semibold">Add a node</h2>
+        <h2 className="text-sm font-semibold">{insertEdgeId ? 'Insert a node' : 'Add a node'}</h2>
         <button onClick={close} className="rounded p-1 text-text-tertiary hover:bg-slate-100">
           <X size={14} />
         </button>

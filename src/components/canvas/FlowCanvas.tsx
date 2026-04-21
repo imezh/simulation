@@ -18,6 +18,9 @@ import { useWorkflowStore } from '@/store/workflows';
 import { useUIStore } from '@/store/ui';
 import type { WorkflowNode, WorkflowEdge } from '@/engine/workflow-types';
 import { nodeTypes } from './nodes';
+import { InsertableEdge } from './InsertableEdge';
+
+const edgeTypes = { insertable: InsertableEdge };
 
 type Props = { workflowId: string };
 
@@ -37,7 +40,7 @@ function toRFEdges(edges: WorkflowEdge[]): Edge[] {
     target: e.target,
     sourceHandle: e.sourceHandle,
     label: e.label,
-    type: 'smoothstep',
+    type: 'insertable',
     style: { stroke: '#CBD5E1', strokeWidth: 1.5 },
     labelBgStyle: { fill: '#FFFFFF', fillOpacity: 1 },
     labelStyle: { fill: '#64748B', fontSize: 11, fontWeight: 500 },
@@ -134,7 +137,7 @@ export function FlowCanvas({ workflowId }: Props) {
         {
           ...connection,
           id: `e_${crypto.randomUUID().slice(0, 8)}`,
-          type: 'smoothstep',
+          type: 'insertable',
         },
         rfEdges,
       );
@@ -153,6 +156,7 @@ export function FlowCanvas({ workflowId }: Props) {
           nodes={rfNodes}
           edges={rfEdges}
           nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           onNodeDragStop={onNodeDragStop}
@@ -164,7 +168,7 @@ export function FlowCanvas({ workflowId }: Props) {
           fitView
           minZoom={0.3}
           maxZoom={1.5}
-          defaultEdgeOptions={{ type: 'smoothstep' }}
+          defaultEdgeOptions={{ type: 'insertable' }}
           proOptions={{ hideAttribution: true }}
         >
           <Background variant={BackgroundVariant.Dots} gap={16} size={1} color="#E2E4EB" />
