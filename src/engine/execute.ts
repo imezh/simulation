@@ -3,10 +3,8 @@ import type { ExecContext, ExecutionTrace, Workflow, WorkflowNode } from './work
 
 const MAX_STEPS = 200;
 
-function findStart(wf: Workflow): WorkflowNode {
-  const s = wf.nodes.find((n) => n.type === 'start');
-  if (!s) throw new Error('workflow has no start node');
-  return s;
+function findStart(wf: Workflow): WorkflowNode | null {
+  return wf.nodes.find((n) => n.type === 'start') ?? null;
 }
 
 function nextNode(wf: Workflow, currentId: string, handle?: string): WorkflowNode | null {
@@ -16,10 +14,23 @@ function nextNode(wf: Workflow, currentId: string, handle?: string): WorkflowNod
     handle !== undefined
       ? candidates.find((e) => e.sourceHandle === handle)
       : (candidates.find((e) => !e.sourceHandle) ?? candidates[0]);
-  if (!matched) throw new Error(`no edge from ${currentId} matches handle=${handle}`);
-  const target = wf.nodes.find((n) => n.id === matched.target);
-  if (!target) throw new Error(`edge target ${matched.target} not found`);
-  return target;
+  if (!matched) return null;
+  return wf.nodes.find((n) => n.id === matched.target) ?? null;
+}
+
+function brokenTrace(
+  applicant: Record<string, unknown>,
+  path: string[],
+  vars: Record<string, unknown>,
+  reason: string,
+): ExecutionTrace {
+  return {
+    applicantId: String(applicant.id ?? ''),
+    nodePath: path,
+    vars,
+    decision: 'decline',
+    reason_code: reason,
+  };
 }
 
 export function executeWorkflow(
@@ -32,10 +43,10 @@ export function executeWorkflow(
   const path: string[] = [];
 
   for (let i = 0; i < MAX_STEPS; i++) {
-    if (!current) throw new Error('execution ended without a decision');
+    if (!current) return brokenTrace(applicant, path, { ...ctx.vars }, 'WORKFLOW_BROKEN');
     path.push(current.id);
     const exec = EXECUTORS[current.type];
-    if (!exec) throw new Error(`no executor for node type ${current.type}`);
+    if (!exec) return brokenTrace(applicant, path, { ...ctx.vars }, 'WORKFLOW_BROKEN');
     const result = exec(ctx, current);
     if (result.vars) Object.assign(ctx.vars, result.vars);
     if (result.terminate) {
@@ -53,5 +64,5 @@ export function executeWorkflow(
     }
     current = nextNode(wf, current.id, result.nextHandle);
   }
-  throw new Error(`workflow exceeded ${MAX_STEPS} steps`);
+  return brokenTrace(applicant, path, { ...ctx.vars }, 'WORKFLOW_TIMEOUT');
 }

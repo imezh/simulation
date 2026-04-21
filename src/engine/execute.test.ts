@@ -52,11 +52,13 @@ describe('executeWorkflow', () => {
     expect(trace.reason_code).toBe('LOW_FICO');
   });
 
-  it('throws when no outgoing edge is found', () => {
+  it('returns a WORKFLOW_BROKEN decline when no outgoing edge is found', () => {
     const brokenWf: Workflow = {
       ...tinyWorkflow,
       edges: [{ id: 'e1', source: 'n_start', target: 'n_split' }],
     };
-    expect(() => executeWorkflow(brokenWf, { id: 'C', fico: 700 }, {})).toThrow();
+    const trace = executeWorkflow(brokenWf, { id: 'C', fico: 700 }, {});
+    expect(trace.decision).toBe('decline');
+    expect(trace.reason_code).toBe('WORKFLOW_BROKEN');
   });
 });

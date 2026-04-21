@@ -1,4 +1,5 @@
 import type { NodeExecutor } from '../workflow-types';
+import { evalExpression } from './eval-expression';
 
 type RuleConfig = {
   when: string;
@@ -9,8 +10,7 @@ type RuleConfig = {
 const rule: NodeExecutor = (ctx, node) => {
   const cfg = node.data.config as RuleConfig;
   const all = { ...ctx.applicant, ...ctx.vars, ...ctx.constants };
-  const fn = new Function(...Object.keys(all), `return (${cfg.when});`);
-  const pass = !!fn(...Object.values(all));
+  const pass = !!evalExpression(cfg.when, all);
   return { vars: pass ? cfg.then : (cfg.else ?? {}) };
 };
 
