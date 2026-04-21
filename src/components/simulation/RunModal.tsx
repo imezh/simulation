@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Play } from 'lucide-react';
+import { useShallow } from 'zustand/react/shallow';
 import {
   Dialog,
   DialogContent,
@@ -25,7 +26,7 @@ export function RunModalTrigger() {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const product = useUIStore((s) => s.activeProduct);
-  const list = useWorkflowStore((s) => s.listByProduct(product));
+  const list = useWorkflowStore(useShallow((s) => s.listByProduct(product)));
   const [preset, setPreset] = useState<DatasetPreset>('historical_q4');
   const [seed, setSeed] = useState(42);
   const [selected, setSelected] = useState<Record<string, boolean>>({});

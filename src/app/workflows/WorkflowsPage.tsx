@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Plus } from 'lucide-react';
+import { useShallow } from 'zustand/react/shallow';
 import { useWorkflowStore } from '@/store/workflows';
 import { useUIStore } from '@/store/ui';
 import { FlowCanvas } from '@/components/canvas/FlowCanvas';
@@ -8,7 +9,7 @@ import { ResultsDrawer } from '@/components/simulation/ResultsDrawer';
 
 export default function WorkflowsPage() {
   const activeProduct = useUIStore((s) => s.activeProduct);
-  const list = useWorkflowStore((s) => s.listByProduct(activeProduct));
+  const list = useWorkflowStore(useShallow((s) => s.listByProduct(activeProduct)));
   const activeId = useWorkflowStore((s) => s.activeWorkflowId);
   const setActive = useWorkflowStore((s) => s.setActive);
   const openAdd = () => useUIStore.getState().setRightPanel('add-node');
