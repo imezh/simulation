@@ -119,6 +119,8 @@ export function FlowCanvas({ workflowId }: Props) {
     (deleted: Node[]) => {
       const ids = new Set(deleted.map((n) => n.id));
       persistNodes(rfNodes.filter((n) => !ids.has(n.id)));
+      const ui = useUIStore.getState();
+      if (ui.selectedNodeId && ids.has(ui.selectedNodeId)) ui.setSelectedNode(null);
     },
     [rfNodes, persistNodes],
   );
@@ -163,6 +165,7 @@ export function FlowCanvas({ workflowId }: Props) {
           onNodesDelete={onNodesDelete}
           onEdgesDelete={onEdgesDelete}
           onConnect={onConnect}
+          deleteKeyCode={['Delete', 'Backspace']}
           onNodeClick={(_, n) => setSelectedNode(n.id)}
           onPaneClick={() => setSelectedNode(null)}
           fitView
