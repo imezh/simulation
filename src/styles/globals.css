@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: theme('colors.canvas');
+  color: theme('colors.text.primary');
+  font-family: theme('fontFamily.sans');
+  font-size: 14px;
+}
+
+*::selection {
+  background: theme('colors.primary.ring');
+}
+
+.dotted-grid {
+  background-image: radial-gradient(circle, theme('colors.grid') 1px, transparent 1px);
+  background-size: 16px 16px;
+}
